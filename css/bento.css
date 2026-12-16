@@ -309,3 +309,6 @@ ol.punti-lez{margin:0;padding-left:1.8em}
 .serie-comandi button{font:inherit;font-weight:700;min-width:56px;min-height:44px;padding:0 16px;border:1px solid #9a9ea3;border-radius:999px;background:#f6f4f0;color:#22201f;cursor:pointer}
 .comparsa figcaption{margin-top:12px;font-weight:700;font-size:1.1rem}
 .comparsa small{display:block;font-weight:400;font-size:.8rem;opacity:.85;margin-top:6px}
+.piede{display:flex;flex-direction:column;align-items:center;gap:8px}
+.piede .piede-diritti{display:block;max-width:760px;border-radius:16px;padding:8px 16px;line-height:1.45}
+.piede .piede-diritti a{color:inherit;text-decoration:underline}
