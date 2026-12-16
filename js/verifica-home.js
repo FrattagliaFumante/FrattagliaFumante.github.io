@@ -3,7 +3,7 @@
   fetch('/verifica.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
     if(!v.aperta) return;
     const b=document.querySelector('a.b[href="/verifica/"]'); if(!b) return;
-    const h=b.querySelector('h2'); if(h) h.textContent='Verifica aperta'+(v.titolo?': '+v.titolo:'');
+    const h=b.querySelector('h2'); if(h) h.textContent='Verifica aperta, clicca qui';
     const e=b.querySelector('.etic'); if(e) e.textContent='Verifiche · ● aperta ora';
   }).catch(()=>{});
 })();
