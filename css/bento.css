@@ -312,3 +312,5 @@ ol.punti-lez{margin:0;padding-left:1.8em}
 .piede{display:flex;flex-direction:column;align-items:center;gap:8px}
 .piede .piede-diritti{display:block;max-width:760px;border-radius:16px;padding:8px 16px;line-height:1.45}
 .piede .piede-diritti a{color:inherit;text-decoration:underline}
+.clic-carica{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1d1d1f;color:#fff;font:600 1.1rem system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem}
+.clic-carica small{font-weight:400;font-size:.8rem;opacity:.7}.clic-carica:hover,.clic-carica:focus-visible{background:#333}
