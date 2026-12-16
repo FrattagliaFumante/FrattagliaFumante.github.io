@@ -257,7 +257,7 @@ ol.punti-lez{margin:0;padding-left:1.8em}
 @media (max-width:600px){.b.colorato{min-height:170px}.testata::before{-webkit-mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.55));mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.55))}}
 /* testata: sfondo «la fuga» */
 .testata::before{background:center 40%/cover var(--sfondo-testata,url(/img/testata_sfondo.jpg?v=fuga));opacity:.85;-webkit-mask-image:linear-gradient(to right,transparent 6%,rgba(0,0,0,.45) 30%,#000 70%);mask-image:linear-gradient(to right,transparent 6%,rgba(0,0,0,.45) 30%,#000 70%)}
-@media (max-width:600px){.testata::before{background:url(/img/testata_sfondo_tel.jpg) 75% center/cover;opacity:.75;-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.7));mask-image:linear-gradient(#000,rgba(0,0,0,.7))}}
+@media (max-width:600px){.testata::before{background:50% center/cover var(--sfondo-testata,url(/img/testata_sfondo_tel.jpg));opacity:.75;-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.7));mask-image:linear-gradient(#000,rgba(0,0,0,.7))}}
 .marchio{text-shadow:0 0 8px var(--card),0 0 8px var(--card),0 0 3px var(--card)}
 .menu a:not([aria-current]),.btn{background:rgba(255,255,255,.86)}
 :root[data-theme="dark"] .menu a:not([aria-current]),:root[data-theme="dark"] .btn{background:rgba(20,18,17,.82)}

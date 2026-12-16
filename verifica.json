@@ -2,5 +2,5 @@
  "aperta": true,
  "url": "https://script.google.com/a/macros/ic1sanlazzaro.istruzioneer.it/s/AKfycbwRcgNcT0o3zHY1AlBWJC40L9ywyHNhDPzySx4Fz9gDZQkPQjVednZTV4DNmU0M1A3iMg/exec",
  "titolo": "",
- "nota": "Per chiudere la verifica: aperta=false. Per aprirne un'altra: aperta=true e url nuovo."
+ "nota": "Indirizzo unico della verifica (stesso per tutte le classi). Il campo aperta non viene più usato."
 }
