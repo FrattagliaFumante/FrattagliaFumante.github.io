@@ -1,0 +1,96 @@
+/* Pagine informative dei corsi pomeridiani (Scultura digitale, World building) – 25/11/2026.
+   Stessi colori e decorazioni dei riquadri dei corsi in home (.c-scultura, .c-mondi, .sfere, .mappa, .pin in bento.css).
+   File a parte, caricato solo da queste due pagine: non tocca il blocco TELEFONO di bento.css. */
+
+/* striscia del titolo */
+.titolo-pag.corso{position:relative;overflow:hidden;isolation:isolate;min-height:250px;padding:30px 32px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.12),0 10px 26px rgba(0,0,0,.22)}
+.titolo-pag.corso>:not(.sfere):not(.mappa):not(.pin){position:relative;max-width:62%}
+.titolo-pag.corso h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+.titolo-pag.corso>p{font-size:1.2rem;opacity:.95}
+.titolo-pag.corso .badge{align-self:flex-start;margin-bottom:8px}
+.titolo-pag.c-scultura{color:#f6f4f0}
+.c-scultura .badge{background:rgba(255,255,255,.2)}
+.titolo-pag.corso .sfere{width:40%;height:100%;top:0;right:4%;transform:scale(1.35);transform-origin:right center}
+.titolo-pag.corso .pin{right:14%;top:30%;width:44px;height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
+.chips li{font-size:.92rem;font-weight:700;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.62);color:#14151f}
+.c-scultura .chips li{background:rgba(255,255,255,.16);color:#f6f4f0;border:1px solid rgba(255,255,255,.3)}
+
+/* blocchi informativi: non sono collegamenti, quindi niente salto e niente luce al passaggio */
+.b.fermo{cursor:default;justify-content:flex-start;gap:8px}
+.b.fermo:hover,.b.fermo:active{transform:none;box-shadow:0 6px 22px rgba(0,0,0,.16)}
+.b.fermo::after{content:none}
+.b.fermo .etic{opacity:.75}
+.b.fermo h2{font-size:clamp(1.35rem,2.6vw,1.7rem);letter-spacing:-.02em;line-height:1.15}
+.b.fermo p{font-size:1.04rem;line-height:1.55;opacity:.92;margin:2px 0 0;max-width:68ch}
+.punti{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.punti li{position:relative;padding:8px 12px 8px 30px;border-radius:14px;background:rgba(255,255,255,.42);line-height:1.4}
+.punti li::before{content:"";position:absolute;left:12px;top:15px;width:9px;height:9px;border-radius:3px;background:currentColor;opacity:.55}
+.punti b{margin-right:4px}
+.b.notte .punti li{background:rgba(255,255,255,.12)}
+.b.giallo{background:var(--giallo)}
+
+/* percorso a tappe numerate */
+.tappe{list-style:none;margin:10px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:tappa;position:relative}
+.tappe::before{content:"";position:absolute;left:24px;right:24px;top:23px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(20,21,31,.35) 0 10px,transparent 10px 18px)}
+.tappe li{counter-increment:tappa;position:relative;display:flex;flex-direction:column;gap:4px}
+.tappe li::before{content:counter(tappa);display:grid;place-items:center;width:50px;height:50px;border-radius:50%;margin-bottom:6px;font-size:1.4rem;font-weight:800;background:var(--nero);color:var(--bianco);box-shadow:0 0 0 5px var(--crema)}
+.tappe b{font-size:1.1rem}
+.tappe span{font-size:.98rem;opacity:.85;line-height:1.4}
+
+/* carte degli strumenti */
+.carte{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}
+.carta{background:rgba(255,255,255,.62);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.carta .ic{font-size:1.9rem;line-height:1}
+.carta b{font-size:1.08rem;margin-top:6px}
+.carta p{font-size:.97rem!important}
+
+/* saluto finale con il prof che indica */
+.b.saluto{flex-direction:row;align-items:center;gap:24px;min-height:200px;padding-top:0;padding-bottom:0}
+.saluto-prof{flex:0 0 auto;align-self:flex-end;height:210px;width:auto;margin:16px 0 0 4px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.b.saluto h2{font-size:clamp(2rem,4.6vw,3rem)!important}
+.b.saluto p{font-size:1.15rem}
+
+@media (max-width:900px){.tappe{grid-template-columns:repeat(2,minmax(0,1fr))}.tappe::before{display:none}}
+@media (max-width:600px){
+  .titolo-pag.corso{min-height:0;padding:22px 20px}
+  .titolo-pag.corso>:not(.sfere):not(.mappa):not(.pin){max-width:100%}
+  .titolo-pag.corso>p{font-size:1.05rem;max-width:82%!important}
+  .titolo-pag.corso .sfere{opacity:.45;transform:scale(.9);right:-8%;top:-6%}
+  .titolo-pag.corso .pin{right:9%;top:22px;width:34px;height:34px}
+  .chips li{font-size:.85rem;padding:5px 12px}
+  .tappe{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tappe::before{display:block;left:23px;right:auto;top:24px;bottom:24px;width:4px;height:auto;background:repeating-linear-gradient(rgba(20,21,31,.35) 0 10px,transparent 10px 18px)}
+  .tappe li{display:grid;grid-template-columns:50px 1fr;column-gap:14px;align-items:center}
+  .tappe li::before{grid-row:span 2;margin:0}
+  .b.saluto{gap:12px;min-height:170px}
+  .saluto-prof{height:160px;margin-left:-6px}
+  .b.saluto p{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.titolo-pag.corso .sfere i{animation:none}}
+
+/* World building: striscia del titolo come quelle delle classi (stessa altezza, scena sfumata a destra), senza figura */
+.titolo-pag.striscia.mondi{background:#3a2016;color:#f6f4f0;margin-top:0;padding-left:28px}
+.titolo-pag.striscia.mondi h1,.titolo-pag.striscia.mondi p{color:#f6f4f0}
+.titolo-pag.striscia.mondi>p{max-width:54%}
+.titolo-pag.striscia.mondi::after{content:"";width:56%;background:var(--scena) center 45%/cover}
+@media (max-width:640px){.titolo-pag.striscia.mondi{padding:18px 14px 140px;margin-top:0}.titolo-pag.striscia.mondi>p{max-width:100%}.titolo-pag.striscia.mondi::after{width:100%}}
+
+/* riquadri grandi con un oggetto: in alto a sinistra, sporge dal riquadro come le figure nei titoli delle classi */
+.b.fermo.con-oggetto{position:relative;overflow:visible;margin-top:36px}
+.b.fermo.con-oggetto::before{content:"";position:absolute;left:12px;top:-46px;bottom:auto;right:auto;width:132px;height:146px;background:var(--oggetto) center bottom/contain no-repeat;opacity:1;transform:rotate(-5deg);transform-origin:50% 90%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));image-rendering:pixelated;pointer-events:none;z-index:5;border-radius:0}
+.b.fermo.con-oggetto>.etic{margin-left:140px}
+.b.fermo.con-oggetto>h2{margin-left:140px;min-height:56px}
+@media (max-width:600px){
+  .b.fermo.con-oggetto::before{left:6px;top:-38px;width:96px;height:112px}
+  .b.fermo.con-oggetto>.etic,.b.fermo.con-oggetto>h2{margin-left:96px}
+}
+
+/* chiusura «Vi aspetto!»: stessa barra del titolo */
+.titolo-pag.striscia.mondi.chiusa{grid-column:1/-1}
+.titolo-pag.striscia.mondi.chiusa h2{margin:0;font-size:clamp(2.1rem,5vw,3rem);letter-spacing:-.02em;line-height:1.1}
+@media (max-width:640px){.titolo-pag.striscia.mondi.chiusa h2{font-size:1.55rem}}
+/* il prof mago sporge a sinistra dalla chiusura, come le figure nei titoli delle classi */
+.titolo-pag.striscia.mondi.chiusa{margin-top:48px;padding-left:200px}
+.titolo-pag.striscia.mondi.chiusa>.prof-striscia{max-width:none}
+@media (max-width:640px){.titolo-pag.striscia.mondi.chiusa{margin-top:46px;padding-left:132px}}

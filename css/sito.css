@@ -1,0 +1,64 @@
+/* Sito Prof Miroballo – stile (24/11/2026). Tema: segue il dispositivo; il pulsante Chiaro/Scuro lo forza. Pensato per LIM e iPad: testo grande, bersagli ampi. */
+:root{--bg:#0c2850;--ink:#e8e4de;--ink2:#c2bdb6;--card:rgba(24,22,21,.86);--line:rgba(255,255,255,.14);--chip:rgba(255,255,255,.08);--accent:#b593ee;--on-accent:#14151f;--link:#b6cdf2}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#53a8f6;--ink:#22201f;--ink2:#4d4946;--card:rgba(246,244,240,.9);--line:rgba(30,30,50,.14);--chip:rgba(30,30,60,.06);--accent:#7d55d4;--on-accent:#f6f4f0;--link:#1c46a0}}
+:root[data-theme="light"]{--bg:#53a8f6;--ink:#22201f;--ink2:#4d4946;--card:rgba(246,244,240,.9);--line:rgba(30,30,50,.14);--chip:rgba(30,30,60,.06);--accent:#7d55d4;--on-accent:#f6f4f0;--link:#1c46a0}
+*{box-sizing:border-box}
+html{font-size:18px;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:1rem/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+canvas#sfondo{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.pagina{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+a{color:var(--link)}
+.vetro{background:var(--card);border:1px solid var(--line);border-radius:20px;-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:0 4px 20px rgba(0,0,0,.10)}
+/* testata */
+.testata{position:relative;z-index:6;padding-left:150px!important;min-height:64px;margin-top:52px} /* z-index: il prof che sporge resta davanti al primo blocco */
+.prof-testata{position:absolute;left:-12px;top:-66px;width:auto;height:210px;image-rendering:pixelated;pointer-events:none;z-index:5;transform:rotate(-5deg);transform-origin:50% 90%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+@media(max-width:600px){.testata{padding-left:104px!important;margin-top:40px}.prof-testata{height:150px;top:-34px;left:-8px}}
+.testata{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;margin-bottom:18px}
+.marchio{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.3rem;letter-spacing:-.01em}
+.marchio .ico{width:40px;height:40px}
+.menu{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.menu a,.btn{font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.menu a:hover,.btn:hover,.menu a[aria-current]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.menu a:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #14151f;outline-offset:2px;box-shadow:0 0 0 6px #fff}
+/* ricerca */
+.cerca{display:flex;gap:8px;align-items:center;padding:6px 10px 6px 16px;border-radius:999px}
+.cerca input{flex:1;min-width:0;font:inherit;font-size:1.05rem;color:var(--ink);background:transparent;border:0;outline:0;padding:8px 0;min-height:44px}
+.cerca input::placeholder{color:var(--ink2)}
+.cerca:focus-within{outline:2px solid var(--accent)}
+/* icone a pixel */
+.ico{display:grid;place-items:center;flex:0 0 auto}.ico svg{width:100%;height:100%;display:block}
+.ico .spento{fill:var(--ink);opacity:.07}
+/* sezioni */
+h1,h2,h3{line-height:1.2;letter-spacing:-.015em;margin:0}
+.tessere{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+a.tessera{display:flex;align-items:center;gap:16px;padding:16px 18px;min-height:96px;text-decoration:none;color:var(--ink);transition:transform .15s}
+a.tessera:hover{transform:translateY(-2px)}
+a.tessera .ico{width:64px;height:64px;border-radius:16px;background:var(--chip);padding:7px}
+a.tessera b{display:block;font-size:1.15rem}a.tessera span.s{font-size:.88rem;color:var(--ink2)}
+.etichetta{display:inline-block;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--ink);background:var(--card);border-radius:999px;padding:4px 12px;margin:0 0 8px 4px}
+/* post */
+.lista{display:grid;gap:12px}
+a.post{display:flex;gap:16px;align-items:center;padding:14px 18px;text-decoration:none;color:var(--ink)}
+a.post:hover{outline:2px solid var(--accent)}
+a.post .ico{width:48px;height:48px;border-radius:12px;background:var(--chip);padding:5px}
+a.post h3{font-size:1.1rem}a.post p{margin:2px 0 0;font-size:.9rem;color:var(--ink2)}
+.sez{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.nulla{padding:14px 18px;color:var(--ink2)}
+.piede{margin-top:28px;text-align:center;font-size:.85rem;color:var(--ink2)}.piede span{background:var(--card);border-radius:999px;padding:6px 14px}
+.nascosto{display:none!important}
+@media (max-width:640px){html{font-size:17px}.menu{margin-left:0}.tessere{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){a.tessera{transition:none}}
+/* bozza A: vetrina */
+.eroe{padding:28px 26px;margin-bottom:18px;display:grid;gap:14px}
+.eroe h1{font-size:clamp(1.8rem,4.6vw,2.7rem)}.eroe p{margin:0;max-width:56ch;color:var(--ink2);font-size:1.1rem}
+/* bozza B: blog */
+.blog{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.lato{display:grid;gap:14px;position:sticky;top:12px}
+.lato .vetro{padding:16px}
+.lato ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.lato li a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;min-height:44px}
+.lato li a:hover{background:var(--chip)}.lato .ico{width:30px;height:30px}
+.intro{padding:20px 22px;margin-bottom:14px}.intro h1{font-size:1.6rem;margin-bottom:6px}.intro p{margin:0;color:var(--ink2)}
+@media (max-width:860px){.blog{grid-template-columns:1fr}.lato{position:static}}
+/* 26/11 (Marco): i piedi del prof non devono toccare i blocchi sotto: la testata è alta quanto basta a contenerli */
+@media (min-width:601px){.testata{min-height:132px;margin-top:63px}.prof-testata{height:221px;top:-77px}}

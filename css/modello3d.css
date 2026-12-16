@@ -1,0 +1,10 @@
+/* Visore 3D nostro (model-viewer) */
+.m3d{position:relative;background:#2b2928;border-radius:12px;overflow:hidden}
+.m3d model-viewer{display:block;width:100%;height:min(70vh,640px);min-height:340px;--poster-color:transparent}
+.m3d:fullscreen,.m3d.intero{border-radius:0;display:flex;flex-direction:column}
+.m3d.intero{position:fixed;inset:0;z-index:1000}
+.m3d:fullscreen model-viewer,.m3d.intero model-viewer{flex:1;min-height:0;height:auto}
+.m3d-comandi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.m3d-comandi button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#f6f4f0;color:#22201f;cursor:pointer}
+.m3d-comandi button[aria-pressed="true"]{background:#e8c15a}
+.m3d-crediti{font-size:.8rem;margin:8px 0 0}

@@ -1,0 +1,33 @@
+/* Post-impressionismo: schermo LED e sintesi del colore */
+.comparsa.led.attesa:not(.vista){transform:scale(.55);transition:opacity .15s ease,transform .35s cubic-bezier(.2,1.7,.4,1)}
+@media (prefers-reduced-motion:reduce){.comparsa.led.attesa{transform:none}}
+.led figure,.sint{margin:0}
+.led-riga{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.led-riga figure{flex:1;max-width:380px}
+.led-riga figcaption{font-weight:700;margin-top:8px}
+.led-bianco,.led-griglia{aspect-ratio:4/3;border:10px solid #17161a;border-radius:14px}
+.led-bianco{background:#fff;position:relative}
+.led-lente{position:absolute;right:16%;bottom:18%;width:22%;aspect-ratio:1;border:5px solid #17161a;border-radius:50%}
+.led-lente::after{content:"";position:absolute;width:6px;height:60%;background:#17161a;border-radius:3px;right:-12%;bottom:-46%;transform:rotate(-45deg)}
+.led-freccia{font-size:2rem}
+.led-griglia{background:#000;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1fr);gap:4px;padding:4px}
+.led-griglia span{background:linear-gradient(90deg,#ff1a1a 0 29%,#000 29% 35.5%,#17e63a 35.5% 64.5%,#000 64.5% 71%,#2f5bff 71%);border-radius:2px}
+.led-pixel{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;list-style:none;margin:22px 0 0;padding:0}
+.pixel{display:flex;gap:4px;background:#000;padding:8px;border-radius:10px}
+.pixel i{width:17px;height:66px;border-radius:4px}
+.pixel .r{background:#ff1a1a}.pixel .g{background:#17e63a}.pixel .b{background:#2f5bff}.pixel .spento{background:#262626}
+.led-pixel b{display:block;margin-top:6px}
+.colore h2~h2{margin-top:34px}
+.sint-griglia{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:14px;text-align:center}
+.sint svg{width:100%;max-width:340px;height:auto;box-shadow:0 8px 20px rgba(0,0,0,.18);border-radius:20px}
+.sint figcaption b{display:block;font-size:1.2rem;margin-top:10px}
+.sint figcaption span{display:block;margin-top:4px;line-height:1.35}
+@media (max-width:600px){.sint-griglia{grid-template-columns:1fr}.led-riga{gap:8px}.led-freccia{font-size:1.2rem}.pixel i{width:11px;height:44px}.led-pixel{gap:10px}}
+/* riquadri toccabili e vista a tutto schermo (js/ingrandisci.js) */
+.colore .sint{cursor:zoom-in}
+.sint-griglia svg{align-self:center}
+.sint-pieno{position:fixed;inset:0;z-index:1000;background:#f6f4f0;color:#22201f;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;cursor:zoom-out;text-align:center}
+.sint-pieno .sint{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sint-pieno svg{flex:1;min-height:0;width:100%;max-width:none;box-shadow:none}
+.sint-pieno figcaption b{display:block;font-size:clamp(1.3rem,4vh,2.6rem);margin-top:1vh}
+.sint-pieno figcaption span{display:block;font-size:clamp(1rem,2.8vh,1.8rem)}

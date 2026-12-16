@@ -1,0 +1,311 @@
+/* Bozza C – blocchi "bento": misure diverse, colori pieni, micro-animazioni. Si aggiunge a sito.css. */
+:root{--giallo:#ffd84d;--menta:#8fe3c2;--lilla:#c9bcff;--corallo:#ff9d8a;--azzurro:#a5d4ff;--crema:#fff3dc;--indaco:#3a30c8;--notte:#2b1f63;--nero:#22201f;--bianco:#f6f4f0}
+.testata{padding:8px 14px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);grid-auto-flow:dense;gap:16px}
+.b{--mx:50%;--my:50%;position:relative;overflow:hidden;border-radius:28px;padding:22px 24px;color:var(--nero);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+ box-shadow:0 6px 22px rgba(0,0,0,.16);transition:transform .25s cubic-bezier(.2,.8,.3,1.2),box-shadow .25s,opacity .25s,filter .25s;cursor:pointer;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.b::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.45),transparent 60%);opacity:0;transition:opacity .25s}
+.b:hover{transform:translateY(-5px) scale(1.012);box-shadow:0 18px 38px rgba(0,0,0,.26)}
+.b:hover::after{opacity:1}
+.b:active{transform:scale(.97);transition-duration:.08s}
+.b:focus-visible{outline:3px solid var(--nero);outline-offset:3px;box-shadow:0 0 0 7px #fff}
+.b.spento{opacity:.22;filter:saturate(.4);transform:scale(.97);pointer-events:none}
+.b h2{font-size:1.55rem}.b p{margin:4px 0 0;font-size:.95rem;opacity:.8}
+.etic{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;opacity:.85}
+.freccia{align-self:flex-end;width:44px;height:44px;border-radius:50%;background:var(--nero);color:var(--bianco);display:grid;place-items:center;font-size:1.3rem;transition:transform .25s cubic-bezier(.2,.8,.3,1.4)}
+.b:hover .freccia{transform:translateX(6px) rotate(-45deg)}
+.l2{grid-column:span 2}.l3{grid-column:span 3}.l4{grid-column:span 4}.a2{grid-row:span 2}
+/* blocchi */
+.eroe{background:var(--giallo)}
+.eroe h1{font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.03em;line-height:1.05}
+.eroe h1 mark{background:linear-gradient(transparent 62%,rgba(0,0,0,.38) 62%);color:inherit;background-size:0 100%;background-repeat:no-repeat;animation:evid 1.1s .5s forwards}
+@keyframes evid{to{background-size:100% 100%}}
+.indaco{background:var(--indaco);color:var(--bianco);cursor:default}.indaco:hover{transform:none}
+.indaco h2{font-size:1.5rem}
+.campo{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.65);border-radius:999px;padding:4px 16px;transition:background .2s,border-color .2s}
+.campo:focus-within{background:rgba(255,255,255,.26);border-color:var(--bianco)}
+.campo input{flex:1;min-width:0;font:inherit;font-size:1.1rem;color:var(--bianco);background:transparent;border:0;outline:0;min-height:48px}
+.campo input::placeholder{color:rgba(246,244,240,.92)}
+.num{font-size:clamp(3.4rem,7vw,5rem);font-weight:800;line-height:.9;letter-spacing:-.04em;transition:transform .35s cubic-bezier(.2,.8,.3,1.5)}
+.b:hover .num{transform:rotate(-6deg) scale(1.12)}
+.menta{background:var(--menta)}.lilla{background:var(--lilla)}.corallo{background:var(--corallo)}.azzurro{background:var(--azzurro)}.crema{background:var(--crema)}
+.notte{background:var(--notte);color:var(--bianco)}.notte .freccia{background:var(--bianco);color:var(--nero)}
+.sfere{position:absolute;right:18px;top:14px;width:46%;height:70%;z-index:-1;pointer-events:none}
+.sfere i{position:absolute;border-radius:50%;animation:gal 5s ease-in-out infinite}
+.sfere i:nth-child(1){width:86px;height:86px;right:70px;top:6px;background:radial-gradient(circle at 30% 30%,#fff,#ffb3d9 45%,#d86fb0)}
+.sfere i:nth-child(2){width:64px;height:64px;right:6px;top:30px;background:radial-gradient(circle at 30% 30%,#fff,#ffe49a 45%,#f0a63a);animation-delay:-1.6s}
+.sfere i:nth-child(3){width:56px;height:56px;right:50px;top:84px;background:radial-gradient(circle at 30% 30%,#fff,#a9c8ff 45%,#5a7ee0);animation-delay:-3s}
+.b:hover .sfere i{animation-duration:1.8s}
+@keyframes gal{50%{transform:translateY(-10px)}}
+.mappa{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(255,255,255,.35) 2px,transparent 2px) 0 0/34px 34px,linear-gradient(90deg,rgba(255,255,255,.35) 2px,transparent 2px) 0 0/34px 34px;opacity:.8}
+.pin{position:absolute;right:30%;top:34%;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--corallo);border:4px solid var(--nero);transition:transform .3s cubic-bezier(.2,.8,.3,1.6)}
+.b:hover .pin{transform:rotate(-45deg) translate(-6px,-6px) scale(1.2)}
+.link{display:inline-flex;align-items:center;gap:10px;background:var(--nero);color:var(--bianco);border-radius:999px;padding:8px 8px 8px 20px;font-weight:700;font-size:clamp(1rem,2.4vw,1.5rem);width:max-content;max-width:100%}
+.copia{font:inherit;font-size:.85rem;font-weight:700;border:0;border-radius:999px;background:var(--giallo);color:var(--nero);padding:10px 16px;min-height:44px;cursor:pointer;transition:transform .15s,background .2s}
+.copia:hover{transform:scale(1.06)}.copia:active{transform:scale(.94)}.copia.ok{background:var(--menta)}
+.lez{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 22px}
+.lez a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;text-decoration:none;color:var(--nero);min-height:56px;transition:background .2s,transform .2s,opacity .25s}
+.lez a:hover{background:rgba(20,21,31,.08);transform:translateX(4px)}
+.lez a.spento{opacity:.2}
+.lez .p{width:14px;height:14px;border-radius:5px;flex:0 0 auto}.lez b{display:block}.lez small{opacity:.7}
+.onda{position:absolute;left:0;top:0;width:0;height:0;border-radius:50%;background:rgba(255,255,255,.55);transform:translate(-50%,-50%);animation:onda .6s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes onda{to{width:620px;height:620px;opacity:0}}
+body.esci .pagina{opacity:0;transition:opacity .2s}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.l3,.l4{grid-column:span 2}.a2{grid-row:span 1}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.l2,.l3,.l4{grid-column:span 1}.sfere{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.b,.b *,.sfere i,.eroe h1 mark{animation:none!important;transition:none!important}.eroe h1 mark{background-size:100% 100%}}
+/* ---- Immagine dentro il blocco (prove 24/11) ---- */
+.img{position:absolute;z-index:-1;background-size:cover;background-position:center;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.b:hover .img{transform:scale(1.06)}
+/* Modo 1 – "a lato": l'immagine sta a destra e sfuma verso il colore pieno; il testo sta tutto sul colore */
+.m1 .img{top:0;right:0;bottom:0;width:62%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 62%);mask-image:linear-gradient(to right,transparent 0,#000 62%)}
+.m1 .testo{max-width:52%}
+/* Modo 2 – "dall'alto": l'immagine riempie la parte alta e si scioglie nel colore in basso, dove c'è il testo */
+.m2 .img{inset:0 0 auto 0;height:78%;-webkit-mask-image:linear-gradient(#000 35%,transparent 100%);mask-image:linear-gradient(#000 35%,transparent 100%)}
+.m2{justify-content:flex-end;min-height:260px}
+.m2 .testo{position:relative}
+.m2 .testo h2,.m2 .testo p{text-shadow:0 0 14px var(--c),0 0 6px var(--c)}
+/* l'immagine prende un po' il colore del blocco, così si sposa */
+.tinta .img{filter:saturate(.85)}.tinta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);opacity:.28;mix-blend-mode:multiply}
+@media (max-width:560px){.m1 .img{width:80%;opacity:.7}.m1 .testo{max-width:70%}}
+/* ---- Prova E: immagine sistemata in modo diverso in ogni blocco; colore del blocco preso dall'immagine (js/tinta.js) ---- */
+.bento.alto{grid-auto-rows:minmax(250px,auto)}
+.b[data-tinta]{background:var(--c,#3a4a6a);color:var(--bianco)}
+.b[data-tinta] .freccia{background:var(--bianco);color:var(--nero)}
+.b[data-tinta] p,.b[data-tinta] .etic{opacity:1}
+.b.chiaro-testo{color:#14151f}.b.chiaro-testo .freccia{background:#14151f;color:var(--bianco)}
+/* 1 – tutta la foto, con il colore che sale dal basso dove c'è il testo */
+.x1 .img{inset:0}.x1::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--c) 0,var(--c) 30%,color-mix(in srgb,var(--c) 82%,transparent) 55%,transparent 88%)}
+.x1{justify-content:flex-end}
+/* 2 – immagine tonda ritagliata nell'angolo in basso a destra */
+.x2 .img{width:54%;aspect-ratio:1;right:-12%;bottom:-16%;border-radius:50%;box-shadow:0 0 0 8px rgba(255,255,255,.18)}
+.x2 .testo{max-width:56%}.x2{justify-content:flex-start}
+.x2:hover .img{transform:scale(1.08) rotate(-3deg)}
+/* 3 – cartolina inclinata con cornice bianca, sul lato */
+.x3 .img{width:46%;aspect-ratio:4/3;right:22px;top:50%;margin-top:-17%;border:5px solid #fff;border-radius:14px;transform:rotate(5deg);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.x3:hover .img{transform:rotate(0) scale(1.05)}
+.x3 .testo{max-width:46%}.x3{justify-content:flex-end}
+/* 4 – foto in alto con angoli arrotondati dentro il blocco, testo sotto */
+.x4 .img{inset:12px 12px auto 12px;height:56%;border-radius:20px}
+.x4:hover .img{transform:scale(1.03)}.x4{justify-content:flex-end}
+@media (max-width:560px){.x2 .testo,.x3 .testo{max-width:60%}}
+/* ---- Pagine interne ---- */
+.arancio{background:#ffb26b}.giallo{background:var(--giallo)}
+.contenuto{max-width:1000px;margin:0 auto;display:grid;gap:16px}
+.titolo-pag{padding:26px 28px;border-radius:28px;color:var(--nero);box-shadow:0 6px 22px rgba(0,0,0,.16)}
+.titolo-pag h1{font-size:clamp(1.8rem,4.4vw,3rem);letter-spacing:-.03em;line-height:1.08}
+.titolo-pag p{margin:8px 0 0;font-size:1.1rem;opacity:.85;max-width:60ch}
+.titolo-pag.notte{color:var(--bianco)}
+.briciole{font-size:.95rem;margin:0 0 6px 4px}.briciole a{font-weight:600}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(20,21,31,.14);border-radius:999px;padding:3px 10px;margin:0 6px 0 0}
+.notte .badge,.b.notte .badge{background:rgba(255,255,255,.2)}
+.n-lez{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;line-height:1;opacity:.9}
+.scheda{padding:18px;border-radius:24px}
+.scheda h2{font-size:1.2rem;margin:0 0 10px 4px}
+.incorpora{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#000}
+.incorpora.video{aspect-ratio:16/9}.incorpora.modello{aspect-ratio:16/10;min-height:360px}
+.incorpora iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.testo-lez{font-size:1.15rem;padding:6px 8px}
+ol.punti-lez{margin:0;padding-left:1.8em}
+.punti-lez li{margin:.5em 0}
+.galleria{columns:3 240px;column-gap:14px}
+.galleria figure{break-inside:avoid;margin:0 0 14px}
+.galleria img{display:block;width:100%;height:auto;border-radius:16px}
+.galleria figcaption{font-size:.95rem;padding:6px 4px 0}
+.galleria figcaption small,.gal-nota{display:block;font-size:.75rem}
+.gal-nota{margin:0 4px}
+.pulsanti{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pulsante{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:96px;border-radius:22px;background:var(--giallo);color:var(--nero);font-size:1.7rem;font-weight:800;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.3,1.4),box-shadow .2s}
+.pulsante small{font-size:.75rem;font-weight:600;opacity:.7}
+.pulsante:hover{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 12px 26px rgba(0,0,0,.25)}.pulsante:active{transform:scale(.96)}
+.passo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.passo .b{min-height:120px}
+.passo .succ{text-align:right;align-items:flex-end}
+.vuoto-sez{padding:22px 24px;font-size:1.1rem}
+.risultati{display:grid;gap:10px}
+.ris{display:block;padding:14px 18px;border-radius:18px;text-decoration:none;color:var(--ink);transition:transform .15s}
+.ris:hover{transform:translateX(5px);outline:2px solid var(--accent)}
+.ris small{color:var(--ink2)}
+.ris b{font-size:1.1rem}
+.grande{font-size:1.2rem;text-align:center;padding:34px 20px}
+@media (max-width:560px){.passo{grid-template-columns:1fr}}
+/* ---- Foto nei riquadri delle lezioni e striscia di Seconda media (25/11) ---- */
+.b.foto .n-lez,.b.foto .freccia{position:relative}
+.b.foto .n-lez{align-self:flex-start;background:rgba(20,21,31,.6);color:#f6f4f0;border-radius:999px;padding:2px 12px}
+.b.foto.m1{justify-content:space-between}
+.titolo-pag.striscia{position:relative;overflow:hidden;isolation:isolate;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.titolo-pag.striscia::after{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;width:66%;background:url(/img/striscia_seconda.jpg) center 35%/cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 38%);mask-image:linear-gradient(to right,transparent,#000 38%)}
+.titolo-pag.striscia>*{max-width:44%}
+@media (max-width:640px){.titolo-pag.striscia{justify-content:flex-start;padding-bottom:170px}.titolo-pag.striscia>*{max-width:100%}.titolo-pag.striscia::after{top:auto;width:100%;height:160px;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}}
+.crediti{padding:10px 18px;font-size:.8rem}.crediti summary{cursor:pointer}
+.b.foto .img{z-index:-2}
+.b.foto.x1::before{background:linear-gradient(to top,var(--c,#2b2524) 0,color-mix(in srgb,var(--c,#2b2524) 88%,transparent) 38%,transparent 72%)}
+.b.foto .testo{text-shadow:0 1px 8px rgba(0,0,0,.75)}
+.b.foto.m1 .testo{max-width:72%}.b.foto h2{font-size:1.3rem}
+.titolo-pag.striscia{min-height:230px}
+/* foto più visibili */
+.bento.alto .b.foto{min-height:310px}
+.b.foto.x1::before{background:linear-gradient(to top,var(--c,#2b2524) 0,color-mix(in srgb,var(--c,#2b2524) 70%,transparent) 30%,transparent 55%)}
+/* Prof Leonardo sulla striscia di Seconda media, come il prof in testata; colore pergamena */
+.titolo-pag.striscia{background:#ead7ae;overflow:visible;margin-top:44px;padding-left:215px}
+.titolo-pag.striscia::after{width:52%;border-radius:0 28px 28px 0}
+.titolo-pag.striscia>.prof-striscia{position:absolute;left:-4px;top:-48px;height:286px;width:auto;max-width:none;image-rendering:pixelated;pointer-events:none;z-index:5;transform:rotate(-5deg);transform-origin:50% 90%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+@media (max-width:640px){.titolo-pag.striscia{padding-left:130px}.titolo-pag.striscia>.prof-striscia{height:200px;top:-34px}.titolo-pag.striscia::after{border-radius:0 0 28px 28px}}
+/* correzione: come in testata, la figura esce dalla striscia; rosso del berretto di Leonardo */
+.titolo-pag.striscia{background:#751e18;color:#f6f4f0;min-height:164px;margin-top:66px;padding-top:20px;padding-bottom:20px;padding-left:176px}
+.titolo-pag.striscia>.prof-striscia{left:14px;top:auto;bottom:-1px;height:226px;margin:0;opacity:1}
+@media (max-width:640px){.titolo-pag.striscia{padding-left:118px;padding-bottom:170px;margin-top:56px}.titolo-pag.striscia>.prof-striscia{left:8px;top:-50px;bottom:auto;height:184px}}
+/* Terza media: Prof Dalì, viola della giacca; il taglio dei Bari resta solo in Seconda media */
+.titolo-pag.striscia.dali{background:#432249}
+.titolo-pag.striscia.dali::after{content:none}
+@media (max-width:640px){.titolo-pag.striscia.dali{padding-bottom:20px}}
+/* il prof in testata porta alla home */
+.prof-link{display:contents}
+.prof-testata{pointer-events:auto;cursor:pointer;clip-path:inset(-5% 26% -5% 26%);transition:scale .2s}
+.prof-link:hover .prof-testata{scale:1.05}
+/* Terza media: sfondo «Folies» nella striscia, come i Bari in Seconda */
+.titolo-pag.striscia.dali::after{content:"";background-image:url(/img/striscia_terza.jpg);background-position:center top}
+@media (max-width:640px){.titolo-pag.striscia.dali{padding-bottom:170px}}
+/* Prima media: Prof discobolo, bruno caldo delle ombre del marmo; niente taglio a destra */
+.titolo-pag.striscia.discobolo{background:#5e4c38;padding-left:215px}
+.titolo-pag.striscia.discobolo::after{content:none}
+@media (max-width:640px){.titolo-pag.striscia.discobolo{padding-left:160px;padding-bottom:20px}}
+/* Prima media: Prof Tut grande sullo sfondo a destra, tagliato in basso */
+.titolo-pag.striscia.discobolo::after{content:"";width:52%;background:url(/img/striscia_prima.png) no-repeat right 70px top 6px/auto 270px;-webkit-mask-image:none;mask-image:none}
+@media (max-width:640px){.titolo-pag.striscia.discobolo{padding-bottom:170px}.titolo-pag.striscia.discobolo::after{width:100%;background-position:center top 6px}}
+
+/* ================= TELEFONO (25/11) – deve restare in fondo al file ================= */
+.contenuto{grid-template-columns:minmax(0,1fr)}
+.contenuto>*{min-width:0}
+@media (max-width:600px){
+  h1,h2,h3{overflow-wrap:break-word}
+  /* testata: prof e nome in alto, menu compatto a tutta larghezza */
+  .testata{padding:8px 10px 10px!important;gap:6px;margin-top:34px;min-height:0}
+  .prof-testata{height:128px;top:-32px;left:-12px}
+  .marchio{flex:1 0 100%;min-height:74px;padding-left:82px;font-size:1.35rem}
+  .menu{flex:1 0 100%;gap:6px;margin:0}
+  .menu a,.btn{flex:1 1 auto;justify-content:center;font-size:.82rem;padding:4px 10px;min-height:40px}
+  /* home */
+  .bento,.bento.alto{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:12px}
+  .bento>*{grid-column:auto!important;grid-row:auto!important;min-width:0}
+  .b{min-height:140px;padding:18px 20px}
+  .b.eroe{min-height:380px}
+  .b.eroe .img{z-index:-2}
+  .eroe h1{font-size:1.8rem}
+  .b.indaco{min-height:0}
+  .campo input{font-size:1rem}
+  .num{font-size:3rem}
+  .b.notte,.b.azzurro{min-height:170px}
+  .b.corallo{min-height:360px}
+  .b.corallo .img{top:16px;right:auto;left:50%;width:70%;margin:0 0 0 -35%}
+  .b.corallo .testo{max-width:100%}
+  .link{width:100%;flex-wrap:wrap;justify-content:space-between;font-size:.9rem;border-radius:20px;padding:10px 12px;overflow-wrap:anywhere}
+  .lez{grid-template-columns:minmax(0,1fr)}
+  /* riquadri delle lezioni */
+  .bento.alto .b.foto{min-height:250px}
+  /* striscia del titolo: figura a sinistra, testo a destra, scena sotto */
+  .titolo-pag{padding:20px 18px}
+  .titolo-pag h1{font-size:1.7rem}
+  .titolo-pag.striscia,.titolo-pag.striscia.discobolo,.titolo-pag.striscia.dali{min-height:0;margin-top:46px;padding:18px 14px 140px 132px;justify-content:flex-start}
+  .titolo-pag.striscia.discobolo{padding-left:158px}
+  .titolo-pag.striscia h1{font-size:1.55rem}
+  .titolo-pag.striscia p{font-size:.95rem;line-height:1.35}
+  .titolo-pag.striscia>*{max-width:100%}
+  .titolo-pag.striscia>.prof-striscia{left:6px;top:-46px;bottom:auto;height:172px;max-width:none}
+  .titolo-pag.striscia::after{top:auto;left:0;right:0;bottom:0;width:100%;height:128px;border-radius:0 0 28px 28px;-webkit-mask-image:linear-gradient(transparent,#000 28%);mask-image:linear-gradient(transparent,#000 28%)}
+  .titolo-pag.striscia.discobolo::after{background-position:center top 6px;-webkit-mask-image:none;mask-image:none}
+  .passo{grid-template-columns:minmax(0,1fr)!important}
+}
+.b.eroe p{color:inherit}
+@media (max-width:600px){
+  .marchio{min-height:86px}
+  .menu .btn[data-tema]{position:absolute;right:10px;top:30px;min-width:48px}
+}
+@media (max-width:600px){.titolo-pag.striscia.discobolo::after{background-size:auto 150px;background-position:center top 4px}}
+/* Prima media: sfondo «sala del tesoro» (sostituisce la maschera ritagliata) */
+.titolo-pag.striscia.discobolo::after{background:url(/img/striscia_prima.jpg) center top/cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 38%);mask-image:linear-gradient(to right,transparent,#000 38%)}
+@media (max-width:600px){.titolo-pag.striscia.discobolo::after{background:url(/img/striscia_prima.jpg) center top/cover;-webkit-mask-image:linear-gradient(transparent,#000 28%);mask-image:linear-gradient(transparent,#000 28%)}}
+/* pulsanti del menu in tinta con lo sfondo (--tinta viene da js/sfondo.js) */
+.menu a:hover,.btn:hover,.menu a[aria-current]{background:var(--tinta,#5d5959);color:#f6f4f0}
+.menu a,.btn{-webkit-tap-highlight-color:transparent}
+@media (hover:none){.btn:hover{background:var(--chip);color:var(--ink)}.menu a:not([aria-current]):hover{background:var(--chip);color:var(--ink)}.menu a:not([aria-current]):active{background:var(--tinta,#5d5959);color:#f6f4f0}}
+/* home: blocchi con sfondo */
+.b.foto.blocco{justify-content:space-between;min-height:250px}
+.b.blocco .num{align-self:flex-start;font-size:2.4rem;background:rgba(20,21,31,.6);color:#f6f4f0;border-radius:999px;padding:2px 14px 6px}
+.b.blocco>.etic{align-self:flex-start;background:rgba(20,21,31,.6);color:#f6f4f0;border-radius:999px;padding:4px 12px}
+@media (min-width:901px){.b.corallo.l4 .img{width:300px;margin-top:-112px;right:60px}}
+@media (max-width:600px){.b.foto.blocco{min-height:220px}}
+/* ---- home: blocchi colorati con profondita (al posto delle immagini) ---- */
+.b.colorato{justify-content:space-between;min-height:250px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.12),0 10px 26px rgba(0,0,0,.22)}
+.b.colorato>*:not(.deco):not(.sfere):not(.mappa):not(.pin){position:relative}
+.c-prima-media{background:radial-gradient(120% 130% at 0 0,#d6fff0,transparent 55%),linear-gradient(140deg,#7ff0c4,#2fc3b4 60%,#2a9fd0);color:#0d2f2a}
+.c-seconda-media{background:radial-gradient(120% 130% at 0 0,#f1ecff,transparent 55%),linear-gradient(150deg,#cdbfff,#a98bff 60%,#e58ad6);color:#25144d}
+.c-terza-media{background:radial-gradient(120% 130% at 0 0,#fff2c9,transparent 55%),linear-gradient(150deg,#ffd36a,#ff9f5c 55%,#ff6f7d);color:#43140d}
+.c-scultura{background:radial-gradient(90% 120% at 85% 15%,#6c4bd1,transparent 65%),linear-gradient(150deg,#3b2a8c,#1d1450);color:#f6f4f0}
+.c-mondi{background:linear-gradient(150deg,#cdeaff,#8cc4ff 55%,#7fd9c6);color:#0f2748}
+/* due cerchi morbidi e una trama a quadratini, come lo sfondo del sito */
+.deco{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 92% 12%,rgba(255,255,255,.55) 0 52px,transparent 53px),radial-gradient(circle at 74% 38%,rgba(255,255,255,.25) 0 26px,transparent 27px)}
+.deco::after{content:"";position:absolute;right:0;bottom:0;width:70%;height:70%;background:conic-gradient(rgba(255,255,255,.4) 25%,transparent 0 50%,rgba(255,255,255,.4) 0 75%,transparent 0) 0 0/26px 26px;-webkit-mask-image:radial-gradient(farthest-side at 100% 100%,#000,transparent);mask-image:radial-gradient(farthest-side at 100% 100%,#000,transparent)}
+.b.colorato .num{text-shadow:0 3px 0 rgba(255,255,255,.45)}
+/* testata: sala del tesoro sfumata sullo sfondo */
+.testata{isolation:isolate}
+.testata::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(/img/testata_sfondo.jpg) center 48%/cover;opacity:.7;-webkit-mask-image:linear-gradient(to right,transparent 5%,rgba(0,0,0,.35) 35%,#000);mask-image:linear-gradient(to right,transparent 5%,rgba(0,0,0,.35) 35%,#000)}
+:root[data-theme="dark"] .testata::before{opacity:.28}
+.menu a:not([aria-current]),.btn{background:rgba(255,255,255,.72)}
+:root[data-theme="dark"] .menu a:not([aria-current]),:root[data-theme="dark"] .btn{background:rgba(20,18,17,.7)}
+.menu a:hover,.btn:hover{background:var(--tinta,#5d5959)}
+@media (hover:none){.btn:hover,.menu a:not([aria-current]):hover{background:rgba(255,255,255,.72)}:root[data-theme="dark"] .btn:hover,:root[data-theme="dark"] .menu a:not([aria-current]):hover{background:rgba(20,18,17,.7)}}
+@media (max-width:600px){.b.colorato{min-height:170px}.testata::before{-webkit-mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.55));mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.55))}}
+/* testata: sfondo «la fuga» */
+.testata::before{background:url(/img/testata_sfondo.jpg?v=fuga) center 40%/cover;opacity:.85;-webkit-mask-image:linear-gradient(to right,transparent 6%,rgba(0,0,0,.45) 30%,#000 70%);mask-image:linear-gradient(to right,transparent 6%,rgba(0,0,0,.45) 30%,#000 70%)}
+@media (max-width:600px){.testata::before{background:url(/img/testata_sfondo_tel.jpg) 75% center/cover;opacity:.75;-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.7));mask-image:linear-gradient(#000,rgba(0,0,0,.7))}}
+.marchio{text-shadow:0 0 8px var(--card),0 0 8px var(--card),0 0 3px var(--card)}
+.menu a:not([aria-current]),.btn{background:rgba(255,255,255,.86)}
+:root[data-theme="dark"] .menu a:not([aria-current]),:root[data-theme="dark"] .btn{background:rgba(20,18,17,.82)}
+.menu a:hover,.btn:hover{background:var(--tinta,#5d5959)}
+@media (hover:none){.btn:hover,.menu a:not([aria-current]):hover{background:rgba(255,255,255,.86)}:root[data-theme="dark"] .btn:hover,:root[data-theme="dark"] .menu a:not([aria-current]):hover{background:rgba(20,18,17,.82)}}
+/* testata piu tenue (richiesta di Marco 25/11) */
+.testata::before{opacity:.32;filter:saturate(.75)}
+:root[data-theme="dark"] .testata::before{opacity:.18}
+@media (max-width:600px){.testata::before{opacity:.26}}
+/* visore dei quadri: cornice a forma di LIM; --r = proporzioni del quadro (le scrive visore.js) */
+.visore{--r:1.3;position:relative;box-sizing:border-box;width:100%;max-width:max(440px,calc(70vh * var(--r) + 28px));margin:14px auto 0;padding:12px 12px 0;border:2px solid #1f2124;border-radius:14px;background:linear-gradient(#45494e,#2f3236);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.lim-schermo{border:5px solid #181615;border-radius:4px;background:#181615}
+.visore-tela{width:100%;aspect-ratio:var(--r)}
+.visore-comandi{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;min-height:44px;padding:8px 0 8px clamp(100px,23%,200px)}
+.visore-comandi button{font:inherit;font-weight:700;font-size:.9rem;min-width:44px;min-height:40px;padding:0 14px;border:1px solid #9a9ea3;border-radius:999px;background:#f6f4f0;color:#22201f;cursor:pointer}
+.lim-prof{position:absolute;left:-52px;bottom:-96px;width:clamp(130px,28%,250px);height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.visore.grande{position:fixed;inset:0;z-index:100;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#181615}
+.visore.grande .lim-schermo{height:100%;border:0;border-radius:0}
+.visore.grande .visore-tela{height:100%;aspect-ratio:auto}
+.visore.grande .lim-prof{display:none}
+.visore-comandi .solo-grande{font-size:1.1rem}
+.visore.grande .visore-comandi .solo-grande{min-width:56px}
+.visore.grande .visore-comandi{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));justify-content:center;padding:0;pointer-events:none}
+.visore.grande .visore-comandi button{pointer-events:auto}
+.didascalia{font-size:.9rem;margin:10px 4px 0}
+.scelta{display:flex;gap:8px;overflow-x:auto;padding:4px;justify-content:safe center;margin-top:6px}
+.scelta button{flex:0 0 auto;width:84px;height:64px;padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;background:#2f3236;cursor:pointer;opacity:.85}
+.scelta button[aria-pressed=true]{border-color:#22201f;opacity:1}
+:root[data-theme="dark"] .scelta button[aria-pressed=true]{border-color:#e8e4de}
+.scelta img{display:block;width:100%;height:100%;object-fit:cover}
+.didascalie{margin-top:8px;min-height:92px} /* 26/11: subito sotto la LIM, accanto al prof (rientro calcolato in visore.js) */
+@media (max-width:600px){.visore{padding:7px 7px 0}.lim-prof{left:-26px;bottom:-58px;width:128px}.didascalie{min-height:56px}.didascalia{font-size:.8rem}.scelta button{width:68px;height:54px}.visore-comandi{gap:5px;padding-left:96px}.visore-comandi button{font-size:.78rem;min-width:40px;padding:0 10px}}
+/* immagini che compaiono scorrendo (lezione Arte fiamminga) */
+.comparsa{margin:30vh 0 0;text-align:center}
+.comparsa:last-of-type{margin-bottom:20vh}
+.comparsa.titolata,.comparsa.titolata:last-of-type{margin:0}
+.comparsa.titolata h2{text-align:left}
+.comparsa.attesa{opacity:0;transform:translateY(60px) scale(.96);transition:opacity .7s ease,transform .7s ease}
+.comparsa.attesa.vista{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.comparsa.attesa{transform:none}}
+.vetro.comparsa.nera{background:#000;border-color:#000}
+.comparsa .zoom[hidden],.comparsa small[hidden]{display:none}
+.zoom{position:relative;overflow:hidden;margin:0 auto;border-radius:10px;width:min(100%,var(--w),75vh * var(--r));aspect-ratio:var(--r);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.zoom img{display:block;width:100%;height:100%;transform-origin:0 0;-webkit-user-drag:none;-webkit-touch-callout:none}
+.zoom.zoomata{touch-action:none;cursor:grab}
+.zoom-comandi{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
+.zoom-comandi button{font:inherit;font-weight:700;font-size:1.1rem;width:44px;height:44px;border:1px solid #9a9ea3;border-radius:999px;background:rgba(246,244,240,.88);color:#22201f;cursor:pointer;touch-action:manipulation}
+.serie-comandi{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:12px;font-weight:700}
+.serie-comandi button{font:inherit;font-weight:700;min-width:56px;min-height:44px;padding:0 16px;border:1px solid #9a9ea3;border-radius:999px;background:#f6f4f0;color:#22201f;cursor:pointer}
+.comparsa figcaption{margin-top:12px;font-weight:700;font-size:1.1rem}
+.comparsa small{display:block;font-weight:400;font-size:.8rem;opacity:.85;margin-top:6px}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cerca – Prof Miroballo</title><meta name="description" content="Cerca lezioni e materiali">
+<meta name="theme-color" content="#736f6e"><link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.theme='light';try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}try{var q=new URLSearchParams(location.search).get('tema');if(q==='scuro')document.documentElement.dataset.theme='dark';if(q==='chiaro')document.documentElement.dataset.theme='light'}catch(e){};window.SCENA_FISSA=true</script>
+<link rel="stylesheet" href="/css/sito.css"><link rel="stylesheet" href="/css/bento.css"></head>
+<body><canvas id="sfondo" aria-hidden="true"></canvas><div class="pagina">
+<header class="testata vetro"><a class="prof-link" href="/" tabindex="-1" aria-hidden="true"><img class="prof-testata" src="/img/prof.png" alt="" width="130" height="130"></a><a class="marchio" href="/">Prof Miroballo</a><nav class="menu" aria-label="Sezioni"><a href="/prima-media/">Prima media</a><a href="/seconda-media/">Seconda media</a><a href="/terza-media/">Terza media</a><a href="/scultura-digitale/">Scultura digitale</a><a href="/world-building/">World building</a><a href="/il-sito/">Il sito</a><a href="/cerca/" aria-label="Cerca nel sito">🔍 Cerca</a><button class="btn" data-tema type="button" aria-label="Tema chiaro o scuro">☀︎ / ☾</button></nav></header>
+<div class="contenuto"><div class="titolo-pag indaco" style="background:var(--indaco);color:var(--bianco)"><h1>Cerca</h1><label class="campo" style="margin-top:12px"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Un'opera, un argomento, una classe…" autocomplete="off" aria-label="Cerca nel sito"></label></div><div id="risultati" class="risultati"></div></div>
+<div class="piede"><span>Prof Miroballo · materiali per le lezioni di Arte</span></div></div>
+<script src="/js/sfondo.js"></script><script src="/js/bento.js"></script><script src="/js/cerca.js"></script></body></html>
