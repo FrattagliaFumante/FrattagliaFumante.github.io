@@ -94,3 +94,5 @@
 .titolo-pag.striscia.mondi.chiusa{margin-top:48px;padding-left:200px}
 .titolo-pag.striscia.mondi.chiusa>.prof-striscia{max-width:none}
 @media (max-width:640px){.titolo-pag.striscia.mondi.chiusa{margin-top:46px;padding-left:132px}}
+/* 29/12: il mago nuovo ha il cappello: figura più alta del 15%, testa e corpo come gli altri prof */
+.titolo-pag.striscia.mondi.chiusa>.prof-striscia{scale:1.15;transform-origin:50% 100%}
